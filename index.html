@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>子育てコーチング 再構築のご提案 ― 森の詞</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2b2a23;
+    --ink-soft:#5b574c;
+    --paper:#f6f1e7;
+    --paper-2:#efe7d6;
+    --card:#fffdf8;
+    --pine:#264636;
+    --pine-deep:#1c3527;
+    --sage:#8aa68e;
+    --sage-soft:#cdd9c9;
+    --clay:#c2854a;
+    --clay-soft:#e6c79c;
+    --apricot:#dc9264;
+    --line:#e3d9c6;
+    --shadow:rgba(38,70,54,.10);
+    --disp:"Shippori Mincho B1",serif;
+    --maru:"Zen Maru Gothic",sans-serif;
+    --body:"Zen Kaku Gothic New",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.85;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:96px 0 72px;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(138,166,142,.22), transparent 55%),
+      radial-gradient(90% 70% at 0% 100%, rgba(194,133,74,.12), transparent 60%),
+      var(--paper);
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+    background:linear-gradient(90deg,transparent,var(--line),transparent);
+  }
+  .eyebrow{
+    font-family:var(--maru);font-weight:700;
+    font-size:.78rem;letter-spacing:.22em;
+    color:var(--pine);
+    display:inline-flex;align-items:center;gap:.6em;
+    margin-bottom:30px;
+  }
+  .eyebrow::before{
+    content:"";width:26px;height:2px;background:var(--clay);border-radius:2px;
+  }
+  .hero h1{
+    font-family:var(--disp);font-weight:800;
+    font-size:clamp(2.1rem,6.4vw,3.55rem);
+    line-height:1.42;letter-spacing:.01em;
+    color:var(--pine-deep);
+    margin-bottom:28px;
+  }
+  .hero h1 .q{color:var(--clay)}
+  .hero h1 .arrow{
+    display:inline-block;color:var(--sage);font-weight:700;
+    transform:translateY(-.05em);margin:0 .1em;
+  }
+  .hero p.lead{
+    font-size:clamp(1rem,2.5vw,1.13rem);
+    color:var(--ink-soft);max-width:40em;
+  }
+  .hero p.lead b{color:var(--ink);font-weight:700}
+
+  /* ---------- SECTION SHELL ---------- */
+  section.block{padding:62px 0;border-bottom:1px solid var(--line)}
+  section.block:last-of-type{border-bottom:none}
+  .secnum{
+    font-family:var(--disp);font-weight:700;font-style:normal;
+    color:var(--clay);font-size:.95rem;letter-spacing:.18em;
+    display:block;margin-bottom:10px;
+  }
+  h2.sec{
+    font-family:var(--maru);font-weight:900;
+    font-size:clamp(1.42rem,4vw,1.92rem);
+    color:var(--pine-deep);line-height:1.4;
+    margin-bottom:8px;
+  }
+  .sec-note{color:var(--ink-soft);font-size:1.01rem;margin-bottom:30px;max-width:42em}
+  .sec-note b{color:var(--ink);font-weight:700}
+
+  /* ---------- PIVOT (01) ---------- */
+  .pivot{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch;margin-top:6px}
+  .pivot .col{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:24px 22px;box-shadow:0 10px 30px -22px var(--shadow);
+  }
+  .pivot .col.before{opacity:.72;background:var(--paper-2);border-style:dashed}
+  .pivot .tag{font-family:var(--maru);font-weight:700;font-size:.74rem;letter-spacing:.14em;margin-bottom:10px}
+  .pivot .before .tag{color:var(--ink-soft)}
+  .pivot .after .tag{color:var(--clay)}
+  .pivot .col p{font-size:1.02rem;line-height:1.7}
+  .pivot .after{border-color:var(--clay-soft);box-shadow:0 14px 36px -20px rgba(194,133,74,.4)}
+  .pivot .mid{display:flex;align-items:center;justify-content:center;color:var(--sage);font-size:1.7rem;font-weight:700}
+
+  /* ---------- TRANSLATION (02) ---------- */
+  .trans{display:flex;flex-direction:column;gap:10px}
+  .trow{
+    display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;gap:6px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:14px 18px;
+    transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;
+  }
+  .trow:hover{transform:translateY(-2px);box-shadow:0 16px 32px -24px var(--shadow)}
+  .trow .from{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:var(--clay-soft);text-decoration-thickness:1.5px;font-size:.97rem}
+  .trow .to{font-family:var(--maru);font-weight:700;color:var(--pine);font-size:1.0rem}
+  .trow .ar{text-align:center;color:var(--clay);font-weight:700}
+  .callout{
+    margin-top:22px;background:linear-gradient(180deg,rgba(138,166,142,.14),rgba(138,166,142,.06));
+    border-left:4px solid var(--sage);border-radius:0 12px 12px 0;
+    padding:16px 20px;font-size:.98rem;color:var(--ink);
+  }
+  .callout b{color:var(--pine-deep)}
+
+  /* ---------- ENTRY CARDS (03) ---------- */
+  .cards{display:grid;grid-template-columns:1fr;gap:16px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:24px 24px;box-shadow:0 12px 34px -26px var(--shadow);
+    transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 22px 44px -28px var(--shadow)}
+  .card .kh{display:flex;align-items:baseline;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+  .card .kh .n{font-family:var(--disp);font-weight:700;color:var(--clay);font-size:.9rem}
+  .card .kh h3{font-family:var(--maru);font-weight:900;font-size:1.18rem;color:var(--pine-deep)}
+  .card p{color:var(--ink-soft);font-size:1.0rem}
+  .card p b{color:var(--ink);font-weight:700}
+  .applink{
+    display:inline-flex;align-items:center;gap:.5em;margin-top:14px;
+    font-family:var(--maru);font-weight:700;font-size:.92rem;
+    color:#fff;background:var(--pine);text-decoration:none;
+    padding:9px 18px;border-radius:999px;
+    transition:background .25s,transform .25s;
+  }
+  .applink:hover{background:var(--pine-deep);transform:translateY(-1px)}
+  .applink::after{content:"↗";font-size:.85em}
+  .badge{
+    display:inline-block;font-family:var(--maru);font-weight:700;font-size:.7rem;
+    letter-spacing:.08em;color:var(--pine);background:var(--sage-soft);
+    padding:3px 10px;border-radius:999px;
+  }
+
+  /* ---------- LADDER (04) ---------- */
+  .ladder{display:flex;flex-direction:column;gap:18px;margin-top:8px}
+  .step{
+    position:relative;display:grid;grid-template-columns:118px 1fr;gap:18px;align-items:center;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:18px 22px;
+  }
+  .step .price{
+    font-family:var(--disp);font-weight:800;color:var(--pine-deep);
+    font-size:1.08rem;line-height:1.25;
+  }
+  .step .price span{display:block;font-family:var(--body);font-weight:400;font-size:.72rem;color:var(--clay);letter-spacing:.04em;margin-top:3px}
+  .step .desc{font-size:.98rem;color:var(--ink-soft)}
+  .step .desc strong{font-family:var(--maru);font-weight:700;color:var(--ink);display:block;margin-bottom:1px}
+  .step.entry{border-color:var(--clay-soft);background:linear-gradient(180deg,#fffaf0,var(--card))}
+  .step.entry::before{
+    content:"最初の有料 ・ わが子への投資";position:absolute;top:-11px;left:18px;
+    font-family:var(--maru);font-weight:700;font-size:.66rem;letter-spacing:.06em;
+    color:#fff;background:var(--clay);padding:3px 11px;border-radius:999px;
+  }
+  .step.bridgestep{border-color:var(--sage);background:linear-gradient(180deg,rgba(138,166,142,.14),var(--card))}
+  .step.bridgestep::before{
+    content:"無料と有料をつなぐ橋";position:absolute;top:-11px;left:18px;
+    font-family:var(--maru);font-weight:700;font-size:.66rem;letter-spacing:.06em;
+    color:#fff;background:var(--pine);padding:3px 11px;border-radius:999px;
+  }
+  /* growth bar: taller as it climbs */
+  .step .grow{
+    width:6px;border-radius:6px;align-self:stretch;
+    background:linear-gradient(180deg,var(--sage),var(--pine));
+    position:absolute;left:0;top:10px;bottom:10px;
+    opacity:.0;
+  }
+  .step{padding-left:30px}
+  .step .climb{
+    position:absolute;left:14px;top:50%;transform:translateY(-50%);
+    width:8px;border-radius:8px;background:linear-gradient(180deg,var(--sage),var(--pine));
+  }
+  .step:nth-child(1) .climb{height:18px}
+  .step:nth-child(2) .climb{height:30px}
+  .step:nth-child(3) .climb{height:46px}
+  .step:nth-child(4) .climb{height:62px}
+  .step:nth-child(5) .climb{height:78px}
+  .bridge{
+    margin-top:18px;display:flex;gap:14px;align-items:flex-start;
+    background:var(--paper-2);border-radius:14px;padding:16px 20px;font-size:.97rem;
+  }
+  .bridge .ico{font-family:var(--disp);color:var(--clay);font-weight:800;font-size:1.2rem;line-height:1}
+  .bridge b{color:var(--pine-deep)}
+
+  /* ---------- LANDMINES (05) ---------- */
+  .mines{display:flex;flex-direction:column;gap:10px}
+  .mine{
+    display:flex;gap:14px;align-items:flex-start;
+    background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 18px;
+  }
+  .mine .x{
+    flex:none;width:24px;height:24px;border-radius:50%;
+    background:rgba(194,133,74,.14);color:var(--clay);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;margin-top:2px;
+  }
+  .mine p{font-size:.99rem;color:var(--ink)}
+
+  /* ---------- BRAND (06) ---------- */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px}
+  .panel h4{font-family:var(--maru);font-weight:900;color:var(--pine-deep);font-size:1.05rem;margin-bottom:8px}
+  .panel p{color:var(--ink-soft);font-size:.98rem}
+  .panel p b{color:var(--ink)}
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    text-align:center;padding:78px 24px 90px;
+    background:
+      radial-gradient(80% 120% at 50% 0%, rgba(138,166,142,.18), transparent 60%),
+      var(--paper);
+  }
+  .closing .small{font-family:var(--maru);font-weight:700;letter-spacing:.16em;font-size:.74rem;color:var(--sage);margin-bottom:18px}
+  .closing h2{
+    font-family:var(--disp);font-weight:800;
+    font-size:clamp(1.6rem,5vw,2.4rem);color:var(--pine-deep);line-height:1.5;
+  }
+  .closing h2 .em{color:var(--clay)}
+  .closing p{margin-top:18px;color:var(--ink-soft)}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:640px){
+    .pivot{grid-template-columns:1fr}
+    .pivot .mid{transform:rotate(90deg);height:24px}
+    .trow{grid-template-columns:1fr 28px 1fr}
+    .two{grid-template-columns:1fr}
+    .step{grid-template-columns:96px 1fr;gap:12px;padding-left:28px}
+    .hero{padding:72px 0 56px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+  a:focus-visible,.applink:focus-visible{outline:3px solid var(--clay);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">森の詞 ── 子育てコーチング 再構築のご提案</span>
+    <h1>「<span class="q">私が変わる</span>」から、<br><span class="arrow">↓</span>「<span class="q">わが子が伸びる</span>」へ。</h1>
+    <p class="lead">スピリチュアルに見える入口を、母親が安心して入れる<b>「子育て支援」</b>へ組み替えます。中身（傾聴・承認・気づきの質問）はそのまま活かし、<b>見せ方と言葉と価格の入口</b>だけを変えるのが、この提案の骨子です。</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- 01 -->
+  <section class="block reveal">
+    <div class="wrap">
+      <span class="secnum">01</span>
+      <h2 class="sec">主語を、ママから子どもへ</h2>
+      <p class="sec-note">母親は、自分のためより<b>「わが子のため」</b>になら心も財布も開きます。ここを動かすのが最大のレバーです。母親自身の成長は、"子どものために、まず自分が整う"という形で後ろに置きます。</p>
+      <div class="pivot">
+        <div class="col before">
+          <span class="tag">これまで</span>
+          <p>ママ自身の自己実現・<br>スピリチュアルな自分探しが主役</p>
+        </div>
+        <div class="mid">→</div>
+        <div class="col after">
+          <span class="tag">これから</span>
+          <p>わが子の個性を見抜き、伸ばす子育て支援。<br>その手段としてママが整う</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="block reveal">
+    <div class="wrap">
+      <span class="secnum">02</span>
+      <h2 class="sec">中身は変えず、言葉だけ置き換える</h2>
+      <p class="sec-note">骨格（傾聴・承認・気づきの質問・自己肯定感）は良いので捨てません。<b>母親が警戒する言葉だけ</b>を、子育て語に翻訳します。</p>
+      <div class="trans">
+        <div class="trow"><span class="from">自分開花／ほんとの私</span><span class="ar">→</span><span class="to">わが子の持ち味を見つけて伸ばす</span></div>
+        <div class="trow"><span class="from">かずたま術で鑑定</span><span class="ar">→</span><span class="to">子どもの個性タイプ・関わり方のヒント</span></div>
+        <div class="trow"><span class="from">氣の健康診断／魂</span><span class="ar">→</span><span class="to">親子のコンディション・心の余裕の整え方</span></div>
+        <div class="trow"><span class="from">潜在意識の書き換え</span><span class="ar">→</span><span class="to">声かけのクセを変える練習</span></div>
+        <div class="trow"><span class="from">意識変容</span><span class="ar">→</span><span class="to">子どもへの接し方が変わる</span></div>
+      </div>
+      <div class="callout"><b>かずたま術は表に出さず、コーチが深掘りで使う"裏方"に。</b> 母親に見せる枠組みは「行動から見たタイプ分け」にします。また、子どもには「診断」という言葉を避け、<b>「タイプ・持ち味」</b>と表現します（医療や発達を連想させ、かえって不安を生むため）。</div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="block reveal">
+    <div class="wrap">
+      <span class="secnum">03</span>
+      <h2 class="sec">警戒されない入口を、三つ</h2>
+      <p class="sec-note">いきなり売らない。まず<b>「役に立つ無料」</b>で信頼を作り、そこから少しずつ進んでもらいます。</p>
+      <div class="cards">
+        <div class="card">
+          <div class="kh"><span class="n">i</span><h3>お子さまの個性診断</h3><span class="badge">制作済み</span></div>
+          <p>占い風にせず<b>「わが子の取扱説明書」</b>として。「こう褒めると伸びる／こう叱ると逆効果／何でやる気が出るか」を返す、明日から使える実用情報に。結果画面の最後を<b>「では、このタイプにどう声をかける? → 無料体験会へ」</b>で締め、次の一歩の起点にします。</p>
+          <a class="applink" href="https://nexusbrains-rgb.github.io/kodomoshindan" target="_blank" rel="noopener">診断デモを見る</a>
+        </div>
+        <div class="card">
+          <div class="kh"><span class="n">ii</span><h3>保育園の無料セミナー</h3></div>
+          <p>その場では<b>一切売らない</b>。子育て支援として価値提供します（自己肯定感の育て方・イヤイヤ期の声かけ・叱り方褒め方）。無料プレゼントで連絡先だけ取り、<b>園長との関係づくり</b>を本丸にします。</p>
+        </div>
+        <div class="card">
+          <div class="kh"><span class="n">iii</span><h3>短い動画での発信</h3></div>
+          <p><b>「NGな声かけ → OKな言い換え」</b>形式はママ層で伸びやすい定番。長い動画より先に短尺で認知を取り、診断や「声かけ集」へ流します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="block reveal">
+    <div class="wrap">
+      <span class="secnum">04</span>
+      <h2 class="sec">無料で信頼を育て、ひとつの橋で有料へ</h2>
+      <p class="sec-note">母親が止まりやすいのは、無料から有料へ移る一点です。ここに<b>有料の段ではなく、無料の体験会</b>を橋として置きます。「子どものため」と紐づければ、3万円は習い事と同じ棚に入り、投資に見えます。</p>
+      <div class="ladder">
+        <div class="step"><span class="climb"></span>
+          <div class="price">無料</div>
+          <div class="desc"><strong>個性診断・保育園セミナー・動画</strong>認知と信頼づくり。連絡先を獲得</div>
+        </div>
+        <div class="step bridgestep"><span class="climb"></span>
+          <div class="price">無料</div>
+          <div class="desc"><strong>体験会／個別相談会</strong>教え方と人柄を直に体験。一人ひとりに合わせて提案</div>
+        </div>
+        <div class="step entry"><span class="climb"></span>
+          <div class="price">30,000<br>〜50,000円</div>
+          <div class="desc"><strong>ライトコース</strong>タイプ診断＋個別1回＋具体的な対応法</div>
+        </div>
+        <div class="step"><span class="climb"></span>
+          <div class="price">150,000円</div>
+          <div class="desc"><strong>ベーシック</strong>どんな場面でも崩れない傾聴と信頼関係の土台</div>
+        </div>
+        <div class="step"><span class="climb"></span>
+          <div class="price">250,000円</div>
+          <div class="desc"><strong>アドバンス</strong>問題解決と、夢・志に向かう力</div>
+        </div>
+      </div>
+      <div class="bridge">
+        <span class="ico">!</span>
+        <div>いちばん難しいのは、無料から有料への<b>「最初の1円の壁」</b>です。種類の同じ有料ミニ講座を間に挟むと橋になりにくいので外し、代わりに<b>無料の体験会</b>を置きます。教え方と人柄を直に体験してもらい、相談の延長として自然に3万円へ。提示の場面では、受講した母親の声・軽い申込期限・初回返金を添え、最後の迷いを消します。さらに <b>3万 → 15万のジャンプは、ライトに含めた個別1回で橋渡し</b>。「根っこの力が要る」と本人に気づかせ、ベーシックへ。ライトは試食版にせず<b>単体で満足できる完結商品</b>にすることが鉄則です。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="block reveal">
+    <div class="wrap">
+      <span class="secnum">05</span>
+      <h2 class="sec">これをやらないこと自体が、信頼になる</h2>
+      <p class="sec-note">母親は、怪しい高額講座や勧誘に何度も接触し、強い警戒を学習しています。次の特徴に<b>似て見えた瞬間</b>に終わります。</p>
+      <div class="mines">
+        <div class="mine"><span class="x">✕</span><p>早い段階で「あなたも教える側・稼げる側に」と匂わせる</p></div>
+        <div class="mine"><span class="x">✕</span><p>「波動」「氣」「潜在意識」「引き寄せ」を入口の言葉に使う</p></div>
+        <div class="mine"><span class="x">✕</span><p>紹介報酬で広げる（連鎖の見た目になる）</p></div>
+        <div class="mine"><span class="x">✕</span><p>効果を断定する／不安を煽ってから高額へ繋ぐ</p></div>
+        <div class="mine"><span class="x">✕</span><p>高額講座へ、根拠が薄いまま一気に飛ばす</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="block reveal">
+    <div class="wrap">
+      <span class="secnum">06</span>
+      <h2 class="sec">見せ方を「子育て前面」に</h2>
+      <div class="two">
+        <div class="panel">
+          <h4>ブランド</h4>
+          <p>「森の詞／自分開花／かずたま術」はスピリチュアル寄り。森の詞を<b>傘ブランド</b>として残しつつ、集客の入口は<b>子育て前面のサブブランド</b>を別に立てて切り離します。</p>
+        </div>
+        <div class="panel">
+          <h4>講師の見せ方</h4>
+          <p>国方さんは「スピリチュアルの先生」ではなく、<b>「コミュニケーションが苦手だったところから変われた、親しみやすい母親目線の人」</b>として打ち出します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<section class="closing reveal">
+  <div class="wrap">
+    <div class="small">F O R   M O T H E R S</div>
+    <h2>「幸せの第一歩」を、<br><span class="em">怪しくなく、まっすぐに。</span></h2>
+    <p>中身はそのまま。入口の言葉と価格と見せ方を変えるだけで、届く人が変わります。</p>
+  </div>
+</section>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
